@@ -6,7 +6,6 @@ import { validateQuestion, validateQuiz } from '../validation';
 
 const emptyQuestion = (): Question => ({ id: newId('qq'), text: '', options: ['', '', '', ''], correctIndex: -1 });
 
-// Form state and validation for creating or editing a quiz.
 export function useQuizForm(initial: Quiz | undefined, onSave: (quiz: Quiz) => void) {
   const [form, setForm] = useState({
     title: initial?.title ?? '',

@@ -15,7 +15,6 @@ export const SECTIONS: { key: Section; label: string }[] = [
   { key: 'announcements', label: 'Announcements' },
 ];
 
-// openCourseId comes from the Course page "Edit in Manage" button.
 export function useManageCourseViewModel(openCourseId?: string) {
   const { isInstructor } = useAuth();
   const courses = useCourses();
@@ -24,11 +23,9 @@ export function useManageCourseViewModel(openCourseId?: string) {
   const [courseId, setCourseId] = useState('');
   const [section, setSection] = useState<Section>('info');
   const [adding, setAdding] = useState(false);
-  // "new" means the add form is open, an item id means that item is being edited.
   const [editing, setEditing] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
-  // Open the course passed from the Course page, otherwise keep a valid selection.
   useEffect(() => {
     if (openCourseId && myCourses.some((c) => c.id === openCourseId)) setCourseId(openCourseId);
   }, [openCourseId]);
@@ -51,7 +48,6 @@ export function useManageCourseViewModel(openCourseId?: string) {
     setAdding(false);
   }
 
-  // First tap asks for confirmation, second tap deletes the course and its enrollments.
   function pressDelete() {
     if (!course) return;
     if (!confirmDelete) {

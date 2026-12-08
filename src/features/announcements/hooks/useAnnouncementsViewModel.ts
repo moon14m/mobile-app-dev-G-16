@@ -14,7 +14,6 @@ export function useAnnouncementsViewModel() {
   const enrollments = useEnrollments();
   const [tab, setTab] = useState<AnnouncementsTab>('news');
 
-  // Instructors see their own courses, students the courses they are enrolled in.
   const feedCourses = isInstructor ? courses.myCourses : enrollments.enrolledCourses;
   const news = announcementsOf(feedCourses);
   const events = upcomingEvents(feedCourses, today());

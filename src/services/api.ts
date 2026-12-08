@@ -2,8 +2,6 @@ import { COURSES, ENROLLMENTS, POSTS, USERS } from '@/data/mockData';
 import { Course, Enrollment, ForumPost, User } from '@/models/types';
 import { readData, writeData } from './storage';
 
-// Data is kept on the device with AsyncStorage. The mock data is only the starting point.
-// The short delay keeps the loading states visible, like a real request.
 function slow<T>(promise: Promise<T>, ms = 400): Promise<T> {
   return new Promise((resolve, reject) => setTimeout(() => promise.then(resolve, reject), ms));
 }
