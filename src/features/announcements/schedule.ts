@@ -1,6 +1,5 @@
 import { Course, CourseEvent } from '@/models/types';
 
-// Lab deadlines and quiz dates from today on, nearest first.
 export function upcomingEvents(courses: Course[], fromDate: string): CourseEvent[] {
   const events: CourseEvent[] = courses.flatMap((c) => [
     ...c.labs.map((lab) => ({ id: lab.id, courseId: c.id, courseCode: c.code, kind: 'Lab' as const, title: lab.title, date: lab.dueDate })),

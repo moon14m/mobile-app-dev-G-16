@@ -7,6 +7,7 @@ import { SectionTitle } from '@/components/ui/Heading';
 import { EmptyState, ErrorView, LoadingView, NoAccess } from '@/components/ui/States';
 import { CourseInfoForm } from '../components/CourseInfoForm';
 import { CoursePicker } from '../components/CoursePicker';
+import { CourseQrCard } from '../components/CourseQrCard';
 import { AnnouncementForm, LabForm, LectureForm } from '../components/ItemForms';
 import { ManageItemRow } from '../components/ManageItemRow';
 import { QuizForm } from '../components/QuizForm';
@@ -35,7 +36,6 @@ export default function ManageCourseScreen() {
     );
   }
 
-  // Add button, then the list of items with Edit and Delete.
   function itemList(addLabel: string, emptyMessage: string, rows: Row[], onDelete: (id: string) => void, canEdit = true) {
     return (
       <>
@@ -83,6 +83,7 @@ export default function ManageCourseScreen() {
       {vm.section === 'info' && (
         <>
           <CourseInfoForm key={course.id} initial={course} submitLabel="Save course info" onSubmit={vm.saveInfo} />
+          <CourseQrCard courseCode={course.code} />
           <SyllabusEditor key={`s-${course.id}`} course={course} onSave={vm.saveSyllabus} />
           <View className="gap-2 border-t border-line pt-4">
             {vm.confirmDelete && <Text className="text-sm text-bad">This removes the course and all its enrollments. Tap again to confirm.</Text>}

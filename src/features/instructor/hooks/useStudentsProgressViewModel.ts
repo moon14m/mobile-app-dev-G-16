@@ -12,7 +12,6 @@ export function useStudentsProgressViewModel() {
   const { myCourses } = courses;
   const [courseId, setCourseId] = useState('');
 
-  // Keep a valid course selected when courses load or one is deleted.
   useEffect(() => {
     if (!myCourses.some((c) => c.id === courseId)) setCourseId(myCourses[0]?.id ?? '');
   }, [myCourses, courseId]);

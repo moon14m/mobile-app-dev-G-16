@@ -1,10 +1,10 @@
 import { useState } from 'react';
+import { YouTubeVideo } from '@/services/youtube';
+import { extractVideoId } from '@/services/youtubeParse';
 import { Course, CourseInfo, Lab, Lecture } from '@/models/types';
 import { newId } from '@/utils/format';
 import { hasErrors, splitList } from '@/utils/validation';
 import { validateAnnouncement, validateCourseInfo, validateLab, validateLecture, validateSyllabus } from '../validation';
-
-// Form state and validation for the Manage screen forms. The form components only display these.
 
 export const DEPARTMENTS = ['Computer Science', 'Software Engineering', 'Artificial Intelligence'];
 
@@ -63,9 +63,15 @@ export function useLectureForm(initial: Lecture | undefined, onSave: (lecture: L
     videoTitle: initial?.videoTitle ?? '',
     duration: initial ? String(initial.durationMin) : '',
     materials: initial?.materials.join(', ') ?? '',
+    youtube: initial?.youtubeId ?? '',
   });
-  const [errors, setErrors] = useState({ title: '', description: '', videoTitle: '', duration: '', materials: '' });
+  const [errors, setErrors] = useState({ title: '', description: '', videoTitle: '', duration: '', materials: '', youtube: '' });
   const update = (field: keyof typeof form) => (value: string) => setForm({ ...form, [field]: value });
+
+  function applyVideo(video: YouTubeVideo) {
+    setForm({ ...form, youtube: video.id, videoTitle: video.title, duration: String(Math.max(1, Math.ceil(video.durationSeconds / 60))) });
+    setErrors({ ...errors, youtube: '', videoTitle: '', duration: '' });
+  }
 
   function save() {
     const fieldErrors = validateLecture(form);
@@ -78,10 +84,11 @@ export function useLectureForm(initial: Lecture | undefined, onSave: (lecture: L
       videoTitle: form.videoTitle.trim(),
       durationMin: Number(form.duration),
       materials: splitList(form.materials),
+      youtubeId: extractVideoId(form.youtube) ?? undefined,
     });
   }
 
-  return { form, errors, update, save };
+  return { form, errors, update, save, applyVideo };
 }
 
 export function useLabForm(initial: Lab | undefined, onSave: (lab: Lab) => void) {
