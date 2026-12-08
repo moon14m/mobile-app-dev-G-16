@@ -8,8 +8,8 @@ import { useRegisterViewModel } from '../hooks/useRegisterViewModel';
 export default function RegisterScreen() {
   const vm = useRegisterViewModel();
 
-  function handleRegister() {
-    if (vm.submit()) router.replace('/');
+  async function handleRegister() {
+    if (await vm.submit()) router.replace('/');
   }
 
   return (
@@ -44,7 +44,7 @@ export default function RegisterScreen() {
       </View>
 
       {!!vm.formError && <Text className="text-sm text-bad">{vm.formError}</Text>}
-      <AppButton label="Create account" onPress={handleRegister} />
+      <AppButton label={vm.submitting ? 'Creating…' : 'Create account'} disabled={vm.submitting} onPress={handleRegister} />
     </ScrollView>
   );
 }

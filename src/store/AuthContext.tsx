@@ -1,6 +1,7 @@
 import { createContext, PropsWithChildren, useContext, useEffect, useState } from 'react';
 import { User } from '@/models/types';
 import { fetchUsers, saveUsers } from '@/services/api';
+import { createSalt, hashPassword, verifyPassword } from '@/services/passwords';
 import { onSavedInAnotherTab } from '@/services/storage';
 import { newId } from '@/utils/format';
 
@@ -14,8 +15,8 @@ type AuthValue = {
   isInstructor: boolean;
   loading: boolean;
   error: string;
-  signIn: (email: string, password: string) => Result;
-  register: (form: NewStudent) => Result;
+  signIn: (email: string, password: string) => Promise<Result>;
+  register: (form: NewStudent) => Promise<Result>;
   signOut: () => void;
   reloadUsers: () => void;
 };
@@ -47,23 +48,51 @@ export function AuthProvider({ children }: PropsWithChildren) {
     if (ready) saveUsers(users);
   }, [users, ready]);
 
-  function signIn(email: string, password: string): Result {
+  const HASH_FAILED = 'Could not check the password on this device. Close the app and try again.';
+
+  async function signIn(email: string, password: string): Promise<Result> {
     const found = users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase());
-    if (!found || found.password !== password) return { ok: false, error: 'Email or password is incorrect.' };
-    setUser(found);
-    return { ok: true };
+    const wrong: Result = { ok: false, error: 'Email or password is incorrect.' };
+    if (!found) return wrong;
+
+    try {
+      if (found.passwordHash && found.salt) {
+        if (!(await verifyPassword(password, found.salt, found.passwordHash))) return wrong;
+        setUser(found);
+        return { ok: true };
+      }
+
+      if (found.password === undefined || found.password !== password) return wrong;
+      const salt = await createSalt();
+      const upgraded: User = { ...found, salt, passwordHash: await hashPassword(password, salt), password: undefined };
+      setUsers((all) => all.map((u) => (u.id === found.id ? upgraded : u)));
+      setUser(upgraded);
+      return { ok: true };
+    } catch {
+      return { ok: false, error: HASH_FAILED };
+    }
   }
 
-  function register(form: NewStudent): Result {
+  async function register(form: NewStudent): Promise<Result> {
     const email = form.email.trim().toLowerCase();
     if (users.some((u) => u.email.toLowerCase() === email)) return { ok: false, error: 'An account with this email already exists.' };
     if (users.some((u) => u.studentId === form.studentId.trim())) return { ok: false, error: 'This student ID is already registered.' };
+
+    let salt: string;
+    let passwordHash: string;
+    try {
+      salt = await createSalt();
+      passwordHash = await hashPassword(form.password, salt);
+    } catch {
+      return { ok: false, error: HASH_FAILED };
+    }
 
     const created: User = {
       id: newId('u'),
       name: form.name.trim(),
       email,
-      password: form.password,
+      salt,
+      passwordHash,
       role: 'student',
       department: form.department,
       studentId: form.studentId.trim(),

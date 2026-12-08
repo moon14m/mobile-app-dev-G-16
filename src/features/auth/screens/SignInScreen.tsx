@@ -11,8 +11,8 @@ export default function SignInScreen() {
   if (vm.loading) return <LoadingView />;
   if (vm.error) return <ErrorView message={vm.error} />;
 
-  function handleSignIn() {
-    if (vm.submit()) router.replace('/');
+  async function handleSignIn() {
+    if (await vm.submit()) router.replace('/');
   }
 
   return (
@@ -35,7 +35,7 @@ export default function SignInScreen() {
         />
         <AppInput label="Password" value={vm.password} onChangeText={vm.setPassword} error={vm.errors.password} secureTextEntry />
         {!!vm.formError && <Text className="text-sm text-bad">{vm.formError}</Text>}
-        <AppButton label="Sign in" onPress={handleSignIn} />
+        <AppButton label={vm.submitting ? 'Signing in…' : 'Sign in'} disabled={vm.submitting} onPress={handleSignIn} />
       </View>
 
       <View className="flex-row justify-center gap-1">

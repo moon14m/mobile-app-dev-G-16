@@ -9,7 +9,6 @@ import { useCourses } from './CoursesContext';
 
 export type StudentRow = { student: User; enrollment: Enrollment; progress: number };
 
-// Who is enrolled where, and each student's progress in that course.
 type EnrollmentsValue = {
   loading: boolean;
   error: string;
@@ -25,7 +24,6 @@ type EnrollmentsValue = {
   addBookmark: (courseId: string, lectureId: string, seconds: number, note: string) => void;
   removeBookmark: (courseId: string, bookmarkId: string) => void;
   savePosition: (courseId: string, lectureId: string, seconds: number) => void;
-  // instructor, only for their own courses
   studentsIn: (courseId: string) => StudentRow[];
   removeEnrollmentsOf: (courseId: string) => void;
 };
@@ -55,7 +53,6 @@ export function EnrollmentsProvider({ children }: PropsWithChildren) {
   useEffect(reloadEnrollments, []);
   useEffect(() => onSavedInAnotherTab<Enrollment[]>('enrollments', setEnrollments), []);
 
-  // Save after every change, once the data has loaded.
   useEffect(() => {
     if (ready) saveEnrollments(enrollments);
   }, [enrollments, ready]);
@@ -87,7 +84,6 @@ export function EnrollmentsProvider({ children }: PropsWithChildren) {
     }));
   }
 
-  // Keeps the best attempt.
   function saveQuizScore(courseId: string, quizId: string, score: number) {
     changeMine(courseId, (e) => ({ ...e, quizScores: { ...e.quizScores, [quizId]: Math.max(score, e.quizScores[quizId] ?? 0) } }));
   }
@@ -101,7 +97,6 @@ export function EnrollmentsProvider({ children }: PropsWithChildren) {
     changeMine(courseId, (e) => ({ ...e, bookmarks: e.bookmarks.filter((b) => b.id !== bookmarkId) }));
   }
 
-  // Remembers where the student stopped the video. Watching to the end completes the lecture.
   function savePosition(courseId: string, lectureId: string, seconds: number) {
     const lecture = getCourse(courseId)?.lectures.find((l) => l.id === lectureId);
     if (!lecture) return;
@@ -123,7 +118,6 @@ export function EnrollmentsProvider({ children }: PropsWithChildren) {
       .sort((a, b) => b.progress - a.progress);
   }
 
-  // Used when an instructor deletes their course.
   function removeEnrollmentsOf(courseId: string) {
     if (!owns(courseId)) return;
     setEnrollments((all) => all.filter((e) => e.courseId !== courseId));

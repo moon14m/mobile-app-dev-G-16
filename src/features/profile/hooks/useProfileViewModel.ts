@@ -21,7 +21,6 @@ export function useProfileViewModel() {
     .join('')
     .slice(0, 2);
 
-  // Puts the sample courses, accounts and posts back, for testing and demos.
   async function resetDemoData() {
     await clearData();
     reloadUsers();

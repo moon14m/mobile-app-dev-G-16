@@ -29,7 +29,6 @@ export function EmptyState({ message, actionLabel, onAction }: { message: string
   );
 }
 
-// Full-screen message for pages the user is not allowed to open.
 export function NoAccess({ message, onBack }: { message: string; onBack: () => void }) {
   return (
     <View className="flex-1 bg-page p-4">

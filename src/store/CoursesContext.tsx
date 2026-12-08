@@ -7,7 +7,6 @@ import { useAuth } from './AuthContext';
 
 export type CourseList = 'lectures' | 'labs' | 'quizzes' | 'announcements';
 
-// Course content. Only the instructor who owns a course can change it.
 type CoursesValue = {
   courses: Course[];
   loading: boolean;
@@ -28,7 +27,6 @@ type CoursesValue = {
 
 const CoursesContext = createContext<CoursesValue | null>(null);
 
-// Replaces the item with the same id, or adds it at the end.
 function upsert<T extends { id: string }>(list: T[], item: T): T[] {
   return list.some((x) => x.id === item.id) ? list.map((x) => (x.id === item.id ? item : x)) : [...list, item];
 }
@@ -55,7 +53,6 @@ export function CoursesProvider({ children }: PropsWithChildren) {
   useEffect(reloadCourses, []);
   useEffect(() => onSavedInAnotherTab<Course[]>('courses', setCourses), []);
 
-  // Save after every change, once the data has loaded.
   useEffect(() => {
     if (ready) saveCourses(courses);
   }, [courses, ready]);

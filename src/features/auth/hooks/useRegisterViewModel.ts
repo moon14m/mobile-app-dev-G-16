@@ -13,19 +13,22 @@ export function useRegisterViewModel() {
   const [department, setDepartment] = useState(DEPARTMENTS[0]);
   const [errors, setErrors] = useState({ name: '', email: '', password: '', studentId: '' });
   const [formError, setFormError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const update = (field: Field) => (value: string) => setForm({ ...form, [field]: value });
 
-  // Returns true when the account was created and the user is signed in.
-  function submit() {
+  async function submit() {
+    if (submitting) return false;
     const fieldErrors = validateRegister(form);
     setErrors(fieldErrors);
     if (hasErrors(fieldErrors)) return false;
 
-    const result = register({ ...form, department });
+    setSubmitting(true);
+    const result = await register({ ...form, department });
+    setSubmitting(false);
     setFormError(result.ok ? '' : result.error);
     return result.ok;
   }
 
-  return { form, update, departments: DEPARTMENTS, department, setDepartment, errors, formError, submit };
+  return { form, update, departments: DEPARTMENTS, department, setDepartment, errors, formError, submit, submitting };
 }
