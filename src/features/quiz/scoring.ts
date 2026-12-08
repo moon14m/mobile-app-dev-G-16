@@ -1,6 +1,5 @@
 import { Quiz } from '@/models/types';
 
-// answers[i] is the option the student picked for question i
 export function scoreQuiz(quiz: Quiz, answers: number[]): number {
   if (quiz.questions.length === 0) return 0;
   const correct = quiz.questions.filter((q, i) => answers[i] === q.correctIndex).length;

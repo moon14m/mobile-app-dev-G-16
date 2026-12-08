@@ -4,7 +4,9 @@ export type User = {
   id: string;
   name: string;
   email: string;
-  password: string; // mock only, Phase 2 will not keep plain passwords
+  password?: string;
+  salt?: string;
+  passwordHash?: string;
   role: Role;
   department: string;
   studentId?: string;
@@ -15,6 +17,7 @@ export type Lecture = {
   title: string;
   description: string;
   videoTitle: string;
+  youtubeId?: string;
   durationMin: number;
   materials: string[];
 };
@@ -23,7 +26,7 @@ export type Lab = {
   id: string;
   title: string;
   description: string;
-  dueDate: string; // YYYY-MM-DD
+  dueDate: string;
   materials: string[];
 };
 
@@ -38,7 +41,7 @@ export type Quiz = {
   id: string;
   title: string;
   dueDate: string;
-  passMark: number; // percent
+  passMark: number;
   questions: Question[];
 };
 
@@ -57,14 +60,13 @@ export type Course = {
   department: string;
   credits: number;
   instructorId: string;
-  syllabus: string[]; // one line per week
+  syllabus: string[];
   lectures: Lecture[];
   labs: Lab[];
   quizzes: Quiz[];
   announcements: Announcement[];
 };
 
-// The fields an instructor fills in when creating or editing a course.
 export type CourseInfo = Pick<Course, 'code' | 'title' | 'description' | 'department' | 'credits'>;
 
 export type Bookmark = {
@@ -78,10 +80,10 @@ export type Enrollment = {
   userId: string;
   courseId: string;
   enrolledAt: string;
-  doneIds: string[]; // lectures and labs marked as done
-  quizScores: Record<string, number>; // quiz id -> best score in percent
+  doneIds: string[];
+  quizScores: Record<string, number>;
   bookmarks: Bookmark[];
-  positions: Record<string, number>; // lecture id -> seconds watched
+  positions: Record<string, number>;
 };
 
 export type ForumPost = {
@@ -91,8 +93,8 @@ export type ForumPost = {
   authorName: string;
   authorRole: Role;
   body: string;
-  rating: number | null; // 1-5 for a student opinion, null for staff posts
-  createdAt: string; // ISO date and time
+  rating: number | null;
+  createdAt: string;
 };
 
 export type CourseEvent = {

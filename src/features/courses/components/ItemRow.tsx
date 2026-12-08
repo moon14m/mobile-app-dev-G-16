@@ -2,7 +2,6 @@ import { Pressable, Text, View } from 'react-native';
 
 type Props = { title: string; detail: string; done: boolean; canMark: boolean; onOpen: () => void; onToggle: () => void };
 
-// One lecture or lab in the course page, with a tick box for students.
 export function ItemRow({ title, detail, done, canMark, onOpen, onToggle }: Props) {
   return (
     <View className="flex-row items-center gap-3 border-b border-line py-3">

@@ -1,4 +1,4 @@
-import { isPassed, watchedPercent } from '@/models/progress';
+import { isPassed } from '@/models/progress';
 import { useAuth } from '@/store/AuthContext';
 import { useCourses } from '@/store/CoursesContext';
 import { useEnrollments } from '@/store/EnrollmentsContext';
@@ -15,12 +15,10 @@ export function useCourseViewModel(courseId: string) {
   const isDone = (itemId: string) => !!enrollment?.doneIds.includes(itemId);
 
   const lectures = (course?.lectures ?? []).map((lecture) => {
-    const watched = enrollment?.positions?.[lecture.id];
-    const watchedText = watched ? ` · watched ${watchedPercent(watched, lecture.durationMin)}%` : '';
     return {
       id: lecture.id,
       title: lecture.title,
-      detail: `${lecture.durationMin} min · ${plural(lecture.materials.length, 'file')}${watchedText}`,
+      detail: `${lecture.durationMin} min · ${plural(lecture.materials.length, 'file')}`,
       done: isDone(lecture.id),
     };
   });
