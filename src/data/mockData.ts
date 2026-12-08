@@ -1,7 +1,5 @@
 import { Course, Enrollment, ForumPost, User } from '@/models/types';
 
-// Phase 1 data. Names and module codes are made up.
-
 export const USERS: User[] = [
   { id: 'u1', name: 'Dr. Nadia Fawzy', email: 'instructor@formalearn.edu', password: 'instructor123', role: 'instructor', department: 'Software Engineering' },
   { id: 'u2', name: 'Dr. Tarek Mansour', email: 'tarek.mansour@formalearn.edu', password: 'instructor123', role: 'instructor', department: 'Computer Science' },

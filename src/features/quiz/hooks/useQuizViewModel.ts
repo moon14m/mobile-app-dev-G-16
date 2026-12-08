@@ -27,7 +27,6 @@ export function useQuizViewModel(courseId: string, quizId: string) {
     setWarning('');
   }
 
-  // Returns true when the answers were marked.
   function submit() {
     if (!quiz) return false;
     const message = missingAnswers(answers, quiz.questions.length);
