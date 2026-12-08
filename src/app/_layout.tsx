@@ -23,6 +23,7 @@ export default function RootLayout() {
               }}>
               <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
               <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+              <Stack.Screen name="scan" options={{ title: 'Scan to enroll' }} />
               <Stack.Screen name="register" options={{ title: 'Create account' }} />
               <Stack.Screen name="course/[courseId]/index" options={{ title: 'Course' }} />
               <Stack.Screen name="course/[courseId]/lesson/[itemId]" options={{ title: 'Lesson' }} />

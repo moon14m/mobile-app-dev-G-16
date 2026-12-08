@@ -2,7 +2,6 @@ import { Redirect, Tabs } from 'expo-router';
 import { useAuth } from '@/store/AuthContext';
 import { colors } from '@/theme/tokens';
 
-// Each role sees its own tabs; href: null hides a tab.
 export default function TabsLayout() {
   const { user, isInstructor } = useAuth();
   if (!user) return <Redirect href="/sign-in" />;

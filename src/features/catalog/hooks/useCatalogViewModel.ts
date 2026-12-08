@@ -4,7 +4,6 @@ import { useCourses } from '@/store/CoursesContext';
 import { useEnrollments } from '@/store/EnrollmentsContext';
 import { ALL_DEPARTMENTS, departmentsOf, searchCourses } from '../search';
 
-// What the user can do with a course in the list.
 export type CatalogAction = 'open' | 'enroll' | 'none';
 
 export function useCatalogViewModel() {
@@ -42,5 +41,6 @@ export function useCatalogViewModel() {
     setDepartment,
     results,
     enroll: enrollments.enroll,
+    canScan: !isInstructor,
   };
 }

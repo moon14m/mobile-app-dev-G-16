@@ -1,4 +1,3 @@
-// Same values as tailwind.config.js, for props that cannot take a className.
 export const colors = {
   page: '#f5f6f8',
   card: '#ffffff',

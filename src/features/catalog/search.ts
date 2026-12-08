@@ -6,7 +6,6 @@ export function departmentsOf(courses: Course[]): string[] {
   return [ALL_DEPARTMENTS, ...new Set(courses.map((c) => c.department))];
 }
 
-// Matches the title or the code, inside the chosen department.
 export function searchCourses(courses: Course[], text: string, department: string): Course[] {
   const query = text.trim().toLowerCase();
   return courses.filter(

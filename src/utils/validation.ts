@@ -1,4 +1,3 @@
-// Each check returns an error message, or '' when the value is fine.
 
 export const required = (value: string, label: string) => (value.trim() ? '' : `${label} is required.`);
 
@@ -15,12 +14,12 @@ export const inRange = (value: string, min: number, max: number, label: string) 
   return value.trim() !== '' && Number.isInteger(n) && n >= min && n <= max ? '' : `${label} must be a whole number from ${min} to ${max}.`;
 };
 
-// The first error in the list, or '' if there is none.
+export const isCourseCode = (value: string) => /^[A-Z]{3}\d{3}$/.test(value.trim());
+
 export const first = (...errors: string[]) => errors.find((e) => e !== '') ?? '';
 
 export const hasErrors = (errors: Record<string, string>) => Object.values(errors).some((e) => e !== '');
 
-// "a.pdf, b.zip" -> ["a.pdf", "b.zip"]
 export const splitList = (text: string) =>
   text
     .split(',')

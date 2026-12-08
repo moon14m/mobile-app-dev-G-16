@@ -28,6 +28,7 @@ export default function CatalogScreen() {
       keyboardShouldPersistTaps="handled"
       ListHeaderComponent={
         <View className="gap-3 pb-1">
+          {vm.canScan && <AppButton label="Scan a course QR code to enroll" variant="outline" onPress={() => router.push('/scan')} />}
           <AppInput label="Search" value={vm.search} onChangeText={vm.setSearch} placeholder="Course title or code" />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2">
             {vm.departments.map((d) => (

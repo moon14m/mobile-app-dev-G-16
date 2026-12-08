@@ -9,17 +9,20 @@ export function useSignInViewModel() {
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({ email: '', password: '' });
   const [formError, setFormError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  // Returns true when the user is signed in.
-  function submit() {
+  async function submit() {
+    if (submitting) return false;
     const fieldErrors = validateSignIn(email, password);
     setErrors(fieldErrors);
     if (hasErrors(fieldErrors)) return false;
 
-    const result = signIn(email, password);
+    setSubmitting(true);
+    const result = await signIn(email, password);
+    setSubmitting(false);
     setFormError(result.ok ? '' : result.error);
     return result.ok;
   }
 
-  return { loading, error, email, setEmail, password, setPassword, errors, formError, submit };
+  return { loading, error, email, setEmail, password, setPassword, errors, formError, submit, submitting };
 }

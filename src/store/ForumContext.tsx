@@ -54,7 +54,6 @@ export function ForumProvider({ children }: PropsWithChildren) {
     return Math.round((rated.reduce((sum, p) => sum + (p.rating ?? 0), 0) / rated.length) * 10) / 10;
   }
 
-  // Students post an opinion with a rating; the course instructor posts without one.
   function addPost(courseId: string, body: string, rating: number) {
     if (!user || !canOpen(courseId)) return;
     const post: ForumPost = {
